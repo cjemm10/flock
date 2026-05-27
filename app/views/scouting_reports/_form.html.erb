@@ -1,0 +1,148 @@
+<%
+  form_url = editing ? scouting_report_path(id: scouting_report.id) : scouting_reports_path
+  form_method = editing ? :patch : :post
+  player_query_value = local_assigns.fetch(:player_query) { params[:player_query] }
+%>
+<%= form_with model: scouting_report, url: form_url, method: form_method do |f| %>
+  <% if scouting_report.errors.any? %>
+    <div class="alert alert-danger">
+      <div class="fw-semibold mb-1">Please fix the following:</div>
+      <ul class="mb-0">
+        <% scouting_report.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">Who are you scouting?</div>
+    <div class="card-body">
+      <%
+        player_options = players.map { |p| { id: p.id, label: p.display_name } }
+      %>
+      <div
+        data-controller="player-picker"
+        data-player-picker-players-value="<%= player_options.to_json %>"
+      >
+        <label for="player_query" class="form-label">Player name</label>
+        <input
+          type="text"
+          id="player_query"
+          name="player_query"
+          class="form-control"
+          list="players_datalist"
+          placeholder="Type a player name..."
+          autocomplete="off"
+          value="<%= player_query_value %>"
+          data-player-picker-target="query"
+          data-action="input->player-picker#sync change->player-picker#sync"
+          required
+        >
+        <datalist id="players_datalist">
+          <% players.each do |player| %>
+            <option value="<%= player.display_name %>"></option>
+          <% end %>
+        </datalist>
+        <div class="form-text">Suggestions appear as you type. Select an existing player from the list.</div>
+
+        <%= f.hidden_field :player_id, data: { player_picker_target: "playerId" } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12">
+      <%= f.label :injuries, class: "form-label" %>
+      <%= f.text_area :injuries, class: "form-control", rows: 2 %>
+    </div>
+
+    <div class="col-12">
+      <%= f.label :overall_synopsis, "Overall Synopsis", class: "form-label" %>
+      <%= f.text_area :overall_synopsis, class: "form-control", rows: 4 %>
+    </div>
+
+    <div class="col-md-6">
+      <%= f.label :strengths, class: "form-label" %>
+      <%= f.text_area :strengths, class: "form-control", rows: 4 %>
+    </div>
+
+    <div class="col-md-6">
+      <%= f.label :weaknesses, class: "form-label" %>
+      <%= f.text_area :weaknesses, class: "form-control", rows: 4 %>
+    </div>
+
+    <div class="col-md-6">
+      <%= f.label :scheme_fit, "Scheme Fit", class: "form-label" %>
+      <%= f.text_area :scheme_fit, class: "form-control", rows: 3 %>
+    </div>
+
+    <div class="col-md-6">
+      <%= f.label :projection, class: "form-label" %>
+      <%= f.text_area :projection, class: "form-control", rows: 3 %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :projected_pick, "Projected Pick", class: "form-label" %>
+      <%= f.select :projected_pick, ScoutingReport::PROJECTED_PICKS, { prompt: "Select round range" }, class: "form-select", required: true %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :date_seen, "Date Seen", class: "form-label" %>
+      <%= f.date_field :date_seen, class: "form-control", required: true %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :confidence, class: "form-label" %>
+      <%= f.select :confidence, ScoutingReport::CONFIDENCE_VALUES.map { |n| [ n.to_s, n ] }, { include_blank: "Select confidence" }, class: "form-select" %>
+    </div>
+
+    <div class="col-12">
+      <%= f.label :one_liner, "One-Liner", class: "form-label" %>
+      <%= f.text_field :one_liner, class: "form-control" %>
+    </div>
+  </div>
+
+  <h2 class="h5 mt-4 mb-3">Combine Stats</h2>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <%= f.label :forty_yd_dash, "40yd Dash", class: "form-label" %>
+      <%= f.number_field :forty_yd_dash, class: "form-control", step: 0.01, min: 0 %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :ten_yard_split, "10-Yard Split", class: "form-label" %>
+      <%= f.number_field :ten_yard_split, class: "form-control", step: 0.01, min: 0 %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :vertical_jump_in, "Vertical Jump (in)", class: "form-label" %>
+      <%= f.number_field :vertical_jump_in, class: "form-control", step: 1, min: 0 %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :broad_jump_in, "Broad Jump (in)", class: "form-label" %>
+      <%= f.number_field :broad_jump_in, class: "form-control", step: 1, min: 0 %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :three_cone, "3-Cone Drill", class: "form-label" %>
+      <%= f.number_field :three_cone, class: "form-control", step: 0.01, min: 0 %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :twenty_yd_shuttle, "20yd Shuttle", class: "form-label" %>
+      <%= f.number_field :twenty_yd_shuttle, class: "form-control", step: 0.01, min: 0 %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :bench_press_reps, "Bench Press (reps)", class: "form-label" %>
+      <%= f.number_field :bench_press_reps, class: "form-control", step: 1, min: 0 %>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 mt-4">
+    <%= f.submit(editing ? "Update Scouting Report" : "Submit Scouting Report", class: "btn btn-primary") %>
+    <%= link_to "Back", scouting_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

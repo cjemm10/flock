@@ -1,0 +1,2 @@
+<h1 class="h3 mb-3"><%= @editing ? "Edit Scouting Report" : "Submit Scouting Report" %></h1>
+<%= render "form", scouting_report: @scouting_report, players: @players, editing: @editing, player_query: @player_query %>

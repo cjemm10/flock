@@ -1,0 +1,78 @@
+<%# locals: (report:) %>
+<div class="mb-4">
+  <h3 class="h6 text-body-secondary text-uppercase mb-2">Player</h3>
+  <dl class="row mb-0">
+    <dt class="col-sm-4">Name</dt>
+    <dd class="col-sm-8"><%= report.player.full_name %></dd>
+
+    <dt class="col-sm-4">Position</dt>
+    <dd class="col-sm-8"><%= report.player.position %></dd>
+
+    <dt class="col-sm-4">Class</dt>
+    <dd class="col-sm-8"><%= report.player.college_class %></dd>
+
+    <dt class="col-sm-4">Draft Year</dt>
+    <dd class="col-sm-8"><%= report.player.draft_year %></dd>
+  </dl>
+</div>
+
+<div class="mb-4">
+  <h3 class="h6 text-body-secondary text-uppercase mb-2">Evaluation</h3>
+  <dl class="row mb-0">
+    <dt class="col-sm-4">Injuries</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.injuries) %></dd>
+
+    <dt class="col-sm-4">Overall Synopsis</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.overall_synopsis) %></dd>
+
+    <dt class="col-sm-4">Strengths</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.strengths) %></dd>
+
+    <dt class="col-sm-4">Weaknesses</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.weaknesses) %></dd>
+
+    <dt class="col-sm-4">Scheme Fit</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.scheme_fit) %></dd>
+
+    <dt class="col-sm-4">Projection</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.projection) %></dd>
+
+    <dt class="col-sm-4">Projected Pick</dt>
+    <dd class="col-sm-8"><%= report.projected_pick %></dd>
+
+    <dt class="col-sm-4">Date Seen</dt>
+    <dd class="col-sm-8"><%= report.date_seen&.strftime("%b %-d, %Y") %></dd>
+
+    <dt class="col-sm-4">Confidence</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.confidence) %></dd>
+
+    <dt class="col-sm-4">One-Liner</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.one_liner) %></dd>
+  </dl>
+</div>
+
+<div>
+  <h3 class="h6 text-body-secondary text-uppercase mb-2">Combine Stats</h3>
+  <dl class="row mb-0">
+    <dt class="col-sm-4">40yd Dash</dt>
+    <dd class="col-sm-8"><%= scouting_report_decimal(report.forty_yd_dash) %></dd>
+
+    <dt class="col-sm-4">10-Yard Split</dt>
+    <dd class="col-sm-8"><%= scouting_report_decimal(report.ten_yard_split) %></dd>
+
+    <dt class="col-sm-4">Vertical Jump (in)</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.vertical_jump_in) %></dd>
+
+    <dt class="col-sm-4">Broad Jump (in)</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.broad_jump_in) %></dd>
+
+    <dt class="col-sm-4">3-Cone Drill</dt>
+    <dd class="col-sm-8"><%= scouting_report_decimal(report.three_cone) %></dd>
+
+    <dt class="col-sm-4">20yd Shuttle</dt>
+    <dd class="col-sm-8"><%= scouting_report_decimal(report.twenty_yd_shuttle) %></dd>
+
+    <dt class="col-sm-4">Bench Press (reps)</dt>
+    <dd class="col-sm-8"><%= scouting_report_display(report.bench_press_reps) %></dd>
+  </dl>
+</div>

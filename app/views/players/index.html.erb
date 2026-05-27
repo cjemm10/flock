@@ -1,0 +1,47 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-1">Manage Players</h1>
+    <div class="text-body-secondary">Create, edit, and delete players in your database.</div>
+  </div>
+
+  <%= link_to "Create Player", new_player_path, class: "btn btn-primary" %>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>Position</th>
+        <th>Class</th>
+        <th>Draft Year</th>
+        <th>Height</th>
+        <th>Weight</th>
+        <th class="text-end">Edit</th>
+        <th class="text-end">Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @players.each do |player| %>
+        <tr>
+          <td class="fw-semibold"><%= player.full_name %></td>
+          <td><%= player.position %></td>
+          <td><%= player.college_class %></td>
+          <td><%= player.draft_year %></td>
+          <td><%= player.height_in %> in</td>
+          <td><%= player.weight_lb %> lb</td>
+          <td class="text-end">
+            <%= link_to edit_player_path(player), class: "btn btn-sm btn-outline-secondary", aria: { label: "Edit #{player.full_name}" } do %>
+              <i class="bi bi-pencil"></i>
+            <% end %>
+          </td>
+          <td class="text-end">
+            <%= button_to player_path(player), method: :delete, class: "btn btn-sm btn-outline-danger", aria: { label: "Delete #{player.full_name}" }, form: { data: { turbo_confirm: "Delete #{player.full_name}?" } } do %>
+              <i class="bi bi-trash"></i>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

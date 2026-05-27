@@ -1,0 +1,39 @@
+lamar_report:
+  player: lamar
+  injuries: None noted
+  overall_synopsis: Elite dual-threat quarterback with MVP-caliber upside.
+  strengths: Arm talent, escapability
+  weaknesses: Accuracy consistency
+  scheme_fit: Spread and RPO-heavy offenses
+  projection: Franchise quarterback
+  projected_pick: "Top 3"
+  date_seen: 2026-05-20
+  one_liner: Generational playmaker with rare arm talent.
+  forty_yd_dash: 4.34
+  ten_yard_split: 1.57
+  vertical_jump_in: 35
+  broad_jump_in: 120
+  three_cone: 7.06
+  twenty_yd_shuttle: 4.27
+  bench_press_reps: 16
+  confidence: 75
+
+zay_report:
+  player: zay
+  injuries: Minor ankle sprain (2025)
+  overall_synopsis: Dynamic separator with strong route nuance.
+  strengths: Quickness, hands
+  weaknesses: Contested catch strength
+  scheme_fit: Vertical and spacing concepts
+  projection: Day-one starter at WR2
+  projected_pick: "Mid-First"
+  date_seen: 2026-05-15
+  one_liner: Explosive route runner with plus ball skills.
+  forty_yd_dash: 4.42
+  ten_yard_split: 1.52
+  vertical_jump_in: 37
+  broad_jump_in: 125
+  three_cone: 6.95
+  twenty_yd_shuttle: 4.12
+  bench_press_reps: 14
+  confidence: 60

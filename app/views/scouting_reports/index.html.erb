@@ -1,0 +1,69 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-1">Scouting</h1>
+    <div class="text-body-secondary">View scouted players and submit new reports.</div>
+  </div>
+
+  <%= link_to "Submit Scouting Report", new_scouting_report_path, class: "btn btn-primary" %>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>Position</th>
+        <th>Class</th>
+        <th>Date Scouted</th>
+        <th>Projected Pick Range</th>
+        <th>Confidence</th>
+        <th>One-Liner</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @scouting_reports.any? %>
+        <% @scouting_reports.each do |report| %>
+          <tr>
+            <td class="fw-semibold"><%= report.player.full_name %></td>
+            <td><%= report.player.position %></td>
+            <td><%= report.player.college_class %></td>
+            <td><%= report.date_seen&.strftime("%b %-d, %Y") %></td>
+            <td><%= report.projected_pick %></td>
+            <td><%= report.confidence.presence || "—" %></td>
+            <td><%= report.one_liner.presence || "—" %></td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-1">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-primary"
+                  data-bs-toggle="modal"
+                  data-bs-target="#<%= dom_id(report, :modal) %>"
+                  aria-label="View scouting report for <%= report.player.full_name %>"
+                >
+                  <i class="bi bi-eye"></i>
+                </button>
+                <% if report.editable? %>
+                  <%= link_to new_scouting_report_path(id: report.id), class: "btn btn-sm btn-outline-secondary", aria: { label: "Edit scouting report for #{report.player.full_name}" } do %>
+                    <i class="bi bi-pencil"></i>
+                  <% end %>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="8" class="text-center text-body-secondary py-4">
+            No scouting reports yet.
+            <%= link_to "Submit your first report", new_scouting_report_path %>.
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<% @scouting_reports.each do |report| %>
+  <%= render "scouting_reports/modal", report: report %>
+<% end %>

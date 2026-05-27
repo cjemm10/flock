@@ -1,0 +1,17 @@
+lamar:
+  first_name: Lamar
+  last_name: Jackson
+  height_in: 74
+  weight_lb: 205
+  college_class: JR
+  position: QB
+  draft_year: 2026
+
+zay:
+  first_name: Zay
+  last_name: Flowers
+  height_in: 72
+  weight_lb: 183
+  college_class: JR
+  position: WR
+  draft_year: 2026

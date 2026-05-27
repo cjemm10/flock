@@ -1,0 +1,55 @@
+<%= form_with model: player do |f| %>
+  <% if player.errors.any? %>
+    <div class="alert alert-danger">
+      <div class="fw-semibold mb-1">Please fix the following:</div>
+      <ul class="mb-0">
+        <% player.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <%= f.label :first_name, class: "form-label" %>
+      <%= f.text_field :first_name, class: "form-control", required: true %>
+    </div>
+
+    <div class="col-md-6">
+      <%= f.label :last_name, class: "form-label" %>
+      <%= f.text_field :last_name, class: "form-control", required: true %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :position, class: "form-label" %>
+      <%= f.select :position, Player::POSITIONS, { prompt: "Select position" }, class: "form-select", required: true %>
+    </div>
+
+    <div class="col-md-3">
+      <%= f.label :college_class, "Class", class: "form-label" %>
+      <%= f.text_field :college_class, class: "form-control", placeholder: "JR", required: true %>
+    </div>
+
+    <div class="col-md-3">
+      <%= f.label :draft_year, "Draft Year", class: "form-label" %>
+      <%= f.number_field :draft_year, class: "form-control", min: 2001, max: 2099, step: 1, required: true %>
+    </div>
+
+    <div class="col-md-2">
+      <%= f.label :height_in, "Height (in)", class: "form-label" %>
+      <%= f.number_field :height_in, class: "form-control", min: 1, step: 1, required: true %>
+    </div>
+
+    <div class="col-md-2">
+      <%= f.label :weight_lb, "Weight (lb)", class: "form-label" %>
+      <%= f.number_field :weight_lb, class: "form-control", min: 1, step: 1, required: true %>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 mt-4">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Back", manage_players_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>
+
